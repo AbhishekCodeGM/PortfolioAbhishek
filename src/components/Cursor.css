@@ -1,0 +1,109 @@
+.cursor {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+}
+
+.cursor__dot {
+  position: fixed;
+  top: -3px;
+  left: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--acid);
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  will-change: transform;
+}
+
+.cursor__ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  will-change: transform;
+  transition: opacity 0.25s ease;
+}
+
+.cursor__dot.is-hidden,
+.cursor__ring.is-hidden {
+  opacity: 0;
+}
+
+.cursor__shape {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: transparent;
+  transform: translateZ(0);
+  transition:
+    width 0.4s var(--ease-out),
+    height 0.4s var(--ease-out),
+    margin 0.4s var(--ease-out),
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    mix-blend-mode 0.3s ease;
+  mix-blend-mode: difference;
+}
+
+.cursor__ring[data-mode='hover'] .cursor__shape {
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-color: var(--acid);
+  background: rgba(201, 241, 88, 0.1);
+}
+
+.cursor__ring[data-mode='label'] .cursor__shape {
+  width: 88px;
+  height: 88px;
+  margin: -44px 0 0 -44px;
+  border-color: var(--acid);
+  background: var(--acid);
+  mix-blend-mode: normal;
+}
+
+.cursor__ring.is-down .cursor__shape {
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+}
+
+.cursor__ring[data-mode='label'].is-down .cursor__shape {
+  width: 76px;
+  height: 76px;
+  margin: -38px 0 0 -38px;
+}
+
+.cursor__label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  margin-left: 0.14em; /* optically centre the tracked text */
+}
+
+.cursor__ring[data-mode='label'] .cursor__label {
+  opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor {
+    display: none;
+  }
+}

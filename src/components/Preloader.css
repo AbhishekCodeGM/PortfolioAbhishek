@@ -1,0 +1,231 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-preloader);
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.preloader__bars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.pre-bar {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #e9e7e1;
+  clip-path: inset(100% 0% 0% 0%);
+  will-change: clip-path;
+}
+
+.pre-marquee {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+}
+
+.pre-marquee__track {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  width: max-content;
+  padding-right: 28px;
+  animation: pre-mq 17s linear infinite;
+  will-change: transform;
+}
+
+.pre-marquee--reverse .pre-marquee__track {
+  animation-direction: reverse;
+  animation-duration: 21s;
+}
+
+.pre-mq__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  flex: none;
+  white-space: nowrap;
+  font-size: clamp(14px, 1.45vw, 19px);
+  font-weight: 640;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.pre-mq__item svg {
+  opacity: 0.85;
+}
+
+@keyframes pre-mq {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Central frame ------------------------------------------------------------ */
+.pre-frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  width: min(80vw, 1120px);
+  height: min(54vh, 540px);
+  transform: translate(-50%, -50%);
+  border-radius: 24px;
+  overflow: hidden;
+  background: #0c0c0f;
+  color: var(--bone);
+  opacity: 0;
+  clip-path: inset(44% 36% 44% 36%);
+  box-shadow: 0 50px 140px rgba(0, 0, 0, 0.5);
+  will-change: clip-path, transform, opacity;
+}
+
+.pre-frame__waves {
+  position: absolute;
+  inset: -6%;
+  opacity: 0.9;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 55%, black 32%, transparent 88%);
+  mask-image: radial-gradient(ellipse at 50% 55%, black 32%, transparent 88%);
+}
+
+.pre-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(9, 9, 11, 0.72),
+    rgba(9, 9, 11, 0.12) 36%,
+    rgba(9, 9, 11, 0.16) 62%,
+    rgba(9, 9, 11, 0.8)
+  );
+  pointer-events: none;
+}
+
+.pre-frame__inner {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(18px, 2.4vw, 34px);
+  will-change: transform;
+}
+
+.pre-frame__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 10px;
+  color: rgba(236, 235, 228, 0.74);
+}
+
+.pre-frame__center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pre-frame__name {
+  display: inline-flex;
+  align-items: baseline;
+  font-size: clamp(3rem, 9.5vw, 9rem);
+  font-weight: 680;
+  letter-spacing: -0.055em;
+  line-height: 0.9;
+  color: var(--bone);
+}
+
+.pre-frame__dot {
+  color: var(--acid);
+  margin-left: 0.015em;
+}
+
+/* HUD ---------------------------------------------------------------------- */
+.pre-hud {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: clamp(14px, 2.2vh, 24px);
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  color: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pre-hud__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+
+.pre-hud__spin {
+  animation: spin 3.5s linear infinite;
+}
+
+.pre-hud__right {
+  display: inline-flex;
+  align-items: flex-start;
+  font-size: clamp(18px, 2vw, 26px);
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.pre-hud__pct {
+  font-size: 0.5em;
+  margin-left: 3px;
+  margin-top: 0.15em;
+  letter-spacing: 0;
+}
+
+.pre-skip {
+  position: absolute;
+  top: clamp(16px, 2.6vh, 26px);
+  right: var(--pad);
+  z-index: 6;
+  padding: 4px 0;
+  color: var(--ink);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  border-bottom: 1px solid currentColor;
+  opacity: 0;
+}
+
+.pre-skip:hover {
+  color: #46551c;
+}
+
+@media (max-width: 720px) {
+  .pre-frame {
+    width: 88vw;
+    height: min(48vh, 420px);
+    border-radius: 18px;
+  }
+
+  .pre-frame__row {
+    font-size: 9px;
+    letter-spacing: 0.08em;
+  }
+
+  .pre-frame__name {
+    font-size: clamp(2.6rem, 14vw, 5rem);
+  }
+}

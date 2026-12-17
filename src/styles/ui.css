@@ -1,0 +1,448 @@
+/* ==========================================================================
+   UI primitives
+   ========================================================================== */
+
+/* Sliding number (Animate UI–inspired odometer) --------------------------- */
+.sliding-number {
+  display: inline-flex;
+  align-items: baseline;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.sliding-number__digit {
+  position: relative;
+  display: inline-block;
+  height: 1em;
+  line-height: 1;
+  overflow: hidden;
+}
+
+.sliding-number__strip {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.sliding-number__cell {
+  display: block;
+  flex: 0 0 1em;
+  height: 1em;
+  line-height: 1;
+  text-align: center;
+}
+
+.sliding-number__static {
+  display: inline-block;
+}
+
+/* Scroll reveal paragraph ------------------------------------------------- */
+.scroll-text__word {
+  position: relative;
+  display: inline-block;
+  margin-right: 0.27em;
+}
+
+.scroll-text__ghost {
+  opacity: 0.17;
+}
+
+.scroll-text__live {
+  position: absolute;
+  inset: 0;
+  display: inline-block;
+}
+
+/* 3D perspective button (Animate UI–inspired text roll) -------------------- */
+.pbtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  padding: 0 28px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+  perspective: 700px;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    background-color 0.45s var(--ease-out),
+    border-color 0.45s var(--ease-out),
+    color 0.45s var(--ease-out);
+}
+
+.pbtn--lg {
+  height: 62px;
+  padding: 0 34px;
+  font-size: 17px;
+}
+
+.pbtn--acid {
+  background: var(--acid);
+  color: var(--ink);
+}
+.pbtn--acid:hover {
+  background: #d8ff6e;
+}
+
+.pbtn--bone {
+  background: var(--bone);
+  color: var(--ink);
+}
+.pbtn--bone:hover {
+  background: #ffffff;
+}
+
+.pbtn--ink {
+  background: var(--ink);
+  color: var(--bone);
+}
+.pbtn--ink:hover {
+  background: #1c1c22;
+}
+
+.pbtn--ghost {
+  border: 1px solid var(--line-strong);
+  background: rgba(236, 235, 228, 0.035);
+  color: var(--bone);
+}
+.pbtn--ghost:hover {
+  border-color: rgba(236, 235, 228, 0.55);
+  background: rgba(236, 235, 228, 0.08);
+}
+
+.pbtn__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.35em;
+  line-height: 1.35em;
+  transform-style: preserve-3d;
+  transition: transform 0.7s var(--ease-in-out);
+}
+
+.pbtn:hover .pbtn__inner,
+.pbtn:focus-visible .pbtn__inner {
+  transform: rotateX(-90deg);
+}
+
+.pbtn__face {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  white-space: nowrap;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.pbtn__face svg {
+  flex: none;
+}
+
+.pbtn__face--front {
+  transform: rotateX(0deg) translateZ(0.675em);
+}
+
+.pbtn__face--back {
+  position: absolute;
+  inset: 0;
+  transform: rotateX(90deg) translateZ(0.675em);
+}
+
+/* Moving-border "glow" button (Animate UI–inspired) ------------------------ */
+@property --spin {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.glow-btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  color: var(--bone);
+  background: transparent;
+  overflow: hidden;
+  transition: color 0.35s var(--ease-out);
+}
+
+.glow-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--spin),
+    rgba(236, 235, 228, 0.16) 0%,
+    var(--acid) 18%,
+    var(--violet) 32%,
+    rgba(236, 235, 228, 0.16) 48%,
+    rgba(236, 235, 228, 0.16) 100%
+  );
+  animation: spin 4.5s linear infinite;
+}
+
+.glow-btn::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: #101014;
+  transition: background-color 0.35s var(--ease-out);
+}
+
+.glow-btn:hover {
+  color: var(--ink);
+}
+
+.glow-btn:hover::after {
+  background: var(--acid);
+}
+
+/* Marquee ------------------------------------------------------------------ */
+.marquee {
+  --mq-gap: 30px;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.marquee__group {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mq-gap);
+  padding-right: var(--mq-gap);
+  flex: none;
+}
+
+.marquee__sep {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: var(--acid);
+}
+
+/* Rotating badge ----------------------------------------------------------- */
+.rbadge {
+  position: relative;
+  width: 122px;
+  height: 122px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.rbadge__ring {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: spin 20s linear infinite;
+}
+
+.rbadge__text {
+  font-family: var(--font-mono);
+  font-size: 10.2px;
+  font-weight: 500;
+  letter-spacing: 2.15px;
+  fill: var(--bone);
+  text-transform: uppercase;
+}
+
+.rbadge__center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--acid);
+}
+
+/* Local clock -------------------------------------------------------------- */
+.clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.clock__dot {
+  color: var(--acid);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+/* Line reveal -------------------------------------------------------------- */
+.line-reveal {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.09em;
+  margin-bottom: -0.09em;
+}
+
+.line-reveal__inner {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Section titles ----------------------------------------------------------- */
+.sec-title {
+  font-size: clamp(2.6rem, 6.6vw, 6.4rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.sec-title em {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  color: var(--acid);
+}
+
+.sec-title__line {
+  display: block;
+}
+
+.sec-title__line + .sec-title__line {
+  margin-top: 0.02em;
+}
+
+/* Underline-to-background editorial link (Fancy Components–inspired) ------- */
+.utb {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14em 0.34em 0.18em;
+  margin-inline: -0.34em;
+  border-radius: 4px;
+  color: var(--bone);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.utb__line {
+  position: absolute;
+  left: 0.34em;
+  right: 0.34em;
+  bottom: 0;
+  height: 1px;
+  background: var(--line-strong);
+  transition: opacity 0.25s ease;
+}
+
+.utb__fill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--acid);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.38s var(--ease-out);
+  will-change: transform;
+}
+
+.utb__content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+  transition:
+    color 0.3s var(--ease-out),
+    gap 0.35s var(--ease-out);
+}
+
+.utb:hover .utb__fill,
+.utb:focus-visible .utb__fill {
+  transform: scaleY(1);
+}
+
+.utb:hover .utb__line,
+.utb:focus-visible .utb__line {
+  opacity: 0;
+}
+
+.utb:hover .utb__content,
+.utb:focus-visible .utb__content {
+  color: var(--ink);
+}
+
+.utb:hover svg,
+.utb:focus-visible svg {
+  color: var(--ink);
+}
+
+/* Text highlighter (Fancy Components–inspired) ----------------------------- */
+.hl {
+  position: relative;
+  display: inline-block;
+  padding: 0 0.24em;
+  margin-inline: 0.02em;
+  white-space: nowrap;
+}
+
+.hl__bg {
+  position: absolute;
+  inset: 0.06em 0 0.04em;
+  z-index: 0;
+  border-radius: 3px;
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.hl--subtle .hl__bg {
+  background: rgba(201, 241, 88, 0.14);
+  border-bottom: 1px solid rgba(201, 241, 88, 0.45);
+}
+
+.hl--acid .hl__bg {
+  background: var(--acid);
+}
+
+.hl__text {
+  position: relative;
+  z-index: 1;
+}
+
+.hl--subtle .hl__text {
+  color: var(--bone);
+}
+
+.hl--acid .hl__text {
+  color: var(--ink);
+  font-weight: 560;
+}
