@@ -89,6 +89,7 @@
   background: var(--acid);
   color: var(--ink);
 }
+
 .pbtn--acid:hover {
   background: #d8ff6e;
 }
@@ -97,6 +98,7 @@
   background: var(--bone);
   color: var(--ink);
 }
+
 .pbtn--bone:hover {
   background: #ffffff;
 }
@@ -105,6 +107,7 @@
   background: var(--ink);
   color: var(--bone);
 }
+
 .pbtn--ink:hover {
   background: #1c1c22;
 }
@@ -114,6 +117,7 @@
   background: rgba(236, 235, 228, 0.035);
   color: var(--bone);
 }
+
 .pbtn--ghost:hover {
   border-color: rgba(236, 235, 228, 0.55);
   background: rgba(236, 235, 228, 0.08);
@@ -190,14 +194,12 @@
   inset: 0;
   z-index: -2;
   border-radius: inherit;
-  background: conic-gradient(
-    from var(--spin),
-    rgba(236, 235, 228, 0.16) 0%,
-    var(--acid) 18%,
-    var(--violet) 32%,
-    rgba(236, 235, 228, 0.16) 48%,
-    rgba(236, 235, 228, 0.16) 100%
-  );
+  background: conic-gradient(from var(--spin),
+      rgba(236, 235, 228, 0.16) 0%,
+      var(--acid) 18%,
+      var(--violet) 32%,
+      rgba(236, 235, 228, 0.16) 48%,
+      rgba(236, 235, 228, 0.16) 100%);
   animation: spin 4.5s linear infinite;
 }
 
@@ -337,7 +339,7 @@
   display: block;
 }
 
-.sec-title__line + .sec-title__line {
+.sec-title__line+.sec-title__line {
   margin-top: 0.02em;
 }
 

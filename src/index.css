@@ -133,20 +133,24 @@ ol {
 ::-webkit-scrollbar {
   width: 10px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--ink);
 }
+
 ::-webkit-scrollbar-thumb {
   background: #26262c;
   border-radius: 99px;
   border: 2px solid var(--ink);
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: #3a3a42;
 }
 
 /* Hide the native cursor only when our custom cursor is mounted */
 @media (hover: hover) and (pointer: fine) {
+
   html.has-custom-cursor,
   html.has-custom-cursor * {
     cursor: none !important;
@@ -296,11 +300,13 @@ ol {
 }
 
 @keyframes pulse-dot {
+
   0%,
   100% {
     opacity: 1;
     transform: scale(1);
   }
+
   50% {
     opacity: 0.35;
     transform: scale(0.72);
@@ -308,10 +314,12 @@ ol {
 }
 
 @keyframes blink {
+
   0%,
   49% {
     opacity: 1;
   }
+
   50%,
   100% {
     opacity: 0;
@@ -325,11 +333,13 @@ ol {
 }
 
 @keyframes float-pulse {
+
   0%,
   100% {
     transform: scale(1);
     opacity: 0.9;
   }
+
   50% {
     transform: scale(1.18);
     opacity: 0.55;
@@ -338,6 +348,7 @@ ol {
 
 /* Reduced motion: collapse decorative motion */
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

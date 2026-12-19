@@ -43,7 +43,7 @@
   padding-block: clamp(8px, 1.1vw, 16px);
 }
 
-.stack__mq + .stack__mq {
+.stack__mq+.stack__mq {
   border-top: 1px solid var(--line);
 }
 
@@ -150,6 +150,7 @@
 }
 
 @media (hover: hover) {
+
   .stack-card:hover .stack-card__spot,
   .stack-card:hover .stack-card__ring {
     opacity: 1;

@@ -66,7 +66,7 @@
   pointer-events: none;
 }
 
-.project > * {
+.project>* {
   position: relative;
   z-index: 1;
 }
@@ -317,11 +317,13 @@
 }
 
 @keyframes pv-head {
+
   0%,
   100% {
     transform: scaleY(0.55);
     opacity: 0.5;
   }
+
   50% {
     transform: scaleY(1);
     opacity: 1;
@@ -341,12 +343,15 @@
     transform: translateY(0);
     opacity: 0;
   }
+
   12% {
     opacity: 1;
   }
+
   85% {
     opacity: 1;
   }
+
   100% {
     transform: translateY(-236px);
     opacity: 0;

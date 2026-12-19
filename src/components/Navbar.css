@@ -248,6 +248,7 @@
 }
 
 @media (max-width: 960px) {
+
   .nav__links,
   .nav__cta {
     display: none;
